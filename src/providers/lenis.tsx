@@ -1,8 +1,8 @@
 'use client';
 
-import Lenis from 'lenis';
 import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
-import { gsap, ScrollTrigger, registerGsap, refreshScrollTriggers } from '@/lib/gsap';
+import type Lenis from 'lenis';
+import { loadGsap } from '@/lib/lazy-gsap';
 import { useExperienceMode } from './experience-mode';
 
 /**
@@ -31,64 +31,79 @@ export function LenisProvider({ children }: { readonly children: ReactNode }) {
   const instanceRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    registerGsap();
-
     // REDUCED: no virtual scroll at all. Native scroll, native momentum.
-    if (!resolved || mode === 'REDUCED') {
-      return;
-    }
+    if (!resolved || mode === 'REDUCED') return;
 
-    const instance = new Lenis({
-      // GSAP's ticker drives this instead of Lenis's own RAF, so the entire
-      // site runs on one animation loop (§P18.8) and Lenis and ScrollTrigger
-      // can never be a frame apart.
-      autoRaf: false,
-      lerp: 0.11,
-      wheelMultiplier: 1,
-      // Emulated touch momentum is consistently worse than the platform's own,
-      // and on the showcase it fights the vertical-drag-to-scroll path over
-      // the canvas (§P10.6).
-      syncTouch: false,
-      touchMultiplier: 1.6,
-      // Vertical drag over the WebGL canvas must still scroll the page, so
-      // Lenis is not allowed to swallow gestures inside `[data-lenis-prevent]`.
-      prevent: (node) => node.hasAttribute('data-lenis-prevent'),
-    });
+    let disposed = false;
+    let teardown: (() => void) | null = null;
 
-    instanceRef.current = instance;
+    // Lenis and GSAP are both loaded after the first paint: smooth scroll is an
+    // enhancement, and the native scroll that runs until they arrive is a
+    // perfectly good scroll.
+    void (async () => {
+      const [{ default: Lenis }, { gsap, ScrollTrigger }] = await Promise.all([
+        import('lenis'),
+        loadGsap(),
+      ]);
+      if (disposed) return;
 
-    // Lenis becomes the scroll authority: every position update pushes
-    // ScrollTrigger forward explicitly rather than both listening separately.
-    const onScroll = () => ScrollTrigger.update();
-    instance.on('scroll', onScroll);
+      const instance = new Lenis({
+        // GSAP's ticker drives this instead of Lenis's own RAF, so the whole
+        // site runs on one animation loop (§P18.8) and Lenis and ScrollTrigger
+        // can never be a frame apart.
+        autoRaf: false,
+        lerp: 0.11,
+        wheelMultiplier: 1,
+        // Emulated touch momentum is consistently worse than the platform's
+        // own, and on the showcase it fights the vertical-drag-to-scroll path
+        // over the canvas (§P10.6).
+        syncTouch: false,
+        touchMultiplier: 1.6,
+        // Vertical drag over the WebGL canvas must still scroll the page, so
+        // Lenis may not swallow gestures inside `[data-lenis-prevent]`.
+        prevent: (node) => node.hasAttribute('data-lenis-prevent'),
+      });
 
-    const tick = (time: number) => {
-      // GSAP's ticker reports seconds; Lenis expects milliseconds.
-      instance.raf(time * 1000);
-    };
-    gsap.ticker.add(tick);
+      instanceRef.current = instance;
 
-    // Trigger positions are measured from layout, so they must be recomputed
-    // after anything that moves layout. Fonts are the big one here: display
-    // type at up to 20vw shifts enormously when the webfont swaps in.
-    let refreshTimer: number | undefined;
-    const scheduleRefresh = () => {
-      window.clearTimeout(refreshTimer);
-      refreshTimer = window.setTimeout(refreshScrollTriggers, 120);
-    };
+      // Lenis becomes the scroll authority: every position update pushes
+      // ScrollTrigger forward explicitly rather than both listening separately.
+      const onScroll = () => ScrollTrigger.update();
+      instance.on('scroll', onScroll);
 
-    void document.fonts?.ready.then(scheduleRefresh);
+      const tick = (time: number) => {
+        // GSAP's ticker reports seconds; Lenis expects milliseconds.
+        instance.raf(time * 1000);
+      };
+      gsap.ticker.add(tick);
 
-    const resizeObserver = new ResizeObserver(scheduleRefresh);
-    resizeObserver.observe(document.body);
+      // Trigger positions are measured from layout, so they must be recomputed
+      // after anything that moves it. Fonts are the big one: display type at up
+      // to 20vw shifts enormously when the webfont swaps in.
+      let refreshTimer: number | undefined;
+      const scheduleRefresh = () => {
+        window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      };
+
+      void document.fonts?.ready.then(scheduleRefresh);
+
+      const resizeObserver = new ResizeObserver(scheduleRefresh);
+      resizeObserver.observe(document.body);
+
+      teardown = () => {
+        window.clearTimeout(refreshTimer);
+        resizeObserver.disconnect();
+        gsap.ticker.remove(tick);
+        instance.off('scroll', onScroll);
+        instance.destroy();
+        instanceRef.current = null;
+      };
+    })();
 
     return () => {
-      window.clearTimeout(refreshTimer);
-      resizeObserver.disconnect();
-      gsap.ticker.remove(tick);
-      instance.off('scroll', onScroll);
-      instance.destroy();
-      instanceRef.current = null;
+      disposed = true;
+      teardown?.();
     };
   }, [mode, resolved]);
 

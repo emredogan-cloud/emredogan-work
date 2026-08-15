@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
 import { useExperienceMode } from '@/providers/experience-mode';
 import { useSceneDirector } from '@/providers/scene-director';
-import { refreshScrollTriggers } from '@/lib/gsap';
+import { isGsapRequested, loadGsap } from '@/lib/lazy-gsap';
 import { HeroPoster } from './poster';
 
 /**
@@ -81,9 +81,11 @@ export function WebGLStage() {
   }, [resolved, mode]);
 
   // The canvas arriving is a layout event; triggers created before it must be
-  // remeasured or they scrub against stale coordinates (R4).
+  // remeasured or they scrub against stale coordinates (R4). Only if GSAP has
+  // actually been requested — this must not be the thing that pulls it in.
   useEffect(() => {
-    if (live) refreshScrollTriggers();
+    if (!live || !isGsapRequested()) return;
+    void loadGsap().then(({ ScrollTrigger }) => ScrollTrigger.refresh());
   }, [live]);
 
   const showCanvas = resolved && mode !== 'STATIC' && idle;
