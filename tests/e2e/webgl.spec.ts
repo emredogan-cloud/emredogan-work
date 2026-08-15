@@ -15,24 +15,25 @@ test.describe('WebGL architecture', () => {
   });
 
   test('exactly one canvas exists after traversing every chapter', async ({ page }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(120_000);
     await page.goto('/');
-    await expect(page.locator('canvas')).toHaveCount(1, { timeout: 15_000 });
+    await expect(page.locator('canvas')).toHaveCount(1, { timeout: 20_000 });
 
-    const slugs = await page
-      .locator('article[id^="project-"]')
-      .evaluateAll((nodes) => nodes.map((n) => n.id));
-
-    // Forward through all nine chapters, then back — the exact traversal that
+    // Forward through all nine chapters and back — the exact traversal that
     // exhausts the browser's context budget if each chapter owned a canvas.
-    for (const id of slugs) {
-      await page.locator(`#${id}`).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(60);
-    }
-    for (const id of [...slugs].reverse()) {
-      await page.locator(`#${id}`).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(60);
-    }
+    //
+    // Scrolling is done inside one page.evaluate rather than through
+    // scrollIntoViewIfNeeded per chapter: the latter round-trips to the driver
+    // eighteen times and has to settle a fixed full-viewport WebGL layer each
+    // time, which is comfortably slower than the test timeout on a CI runner.
+    await page.evaluate(async () => {
+      const ids = Array.from(document.querySelectorAll('article[id^="project-"]')).map((n) => n.id);
+      const settle = () => new Promise((r) => setTimeout(r, 90));
+      for (const id of [...ids, ...ids.reverse()]) {
+        document.getElementById(id)?.scrollIntoView({ block: 'center' });
+        await settle();
+      }
+    });
 
     await expect(page.locator('canvas')).toHaveCount(1);
   });
