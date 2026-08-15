@@ -1,0 +1,28 @@
+name: Content correction
+description: Something on the site is inaccurate, overstated or out of date.
+labels: [content, accuracy]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Accuracy is the site's main claim about itself, so these are treated as
+        higher priority than cosmetic bugs.
+  - type: input
+    id: location
+    attributes:
+      label: Where on the site
+      placeholder: "Showcase → Cloud Waste Hunter → metrics"
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What it currently says, and what is wrong with it
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What the correct information is, and how it can be verified
+    validations:
+      required: true

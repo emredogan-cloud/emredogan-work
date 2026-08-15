@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contact Emre directly
+    url: https://emredogan.work/#contact
+    about: For work enquiries rather than defects in this repository.

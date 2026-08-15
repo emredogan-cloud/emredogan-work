@@ -1,0 +1,14 @@
+[
+  {
+    "name": "initial route JS (gzip) — everything the first paint needs",
+    "path": [".next/static/chunks/*.js", "!.next/static/chunks/*3xyu*.js"],
+    "limit": "340 kB",
+    "gzip": true
+  },
+  {
+    "name": "all client JS including the deferred WebGL runtime",
+    "path": [".next/static/chunks/**/*.js"],
+    "limit": "720 kB",
+    "gzip": true
+  }
+]

@@ -1,0 +1,404 @@
+@import 'tailwindcss';
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TECHNICAL BRUTALIST — token contract
+   ROADMAP §1.1, §P4. Tailwind v4 is CSS-first: there is NO tailwind.config.ts.
+   A JS config file would be silently ignored (R16). Every token lives here.
+
+   Direction, stated once so it can be checked against:
+   The site's subject builds deterministic systems that constrain probabilistic
+   ones ("Models hallucinate. Types and tests don't."). The visual language is
+   therefore INSTRUMENTATION — schematic, measured, exposed. Hairlines, tick
+   marks, indices, coordinates and monospace metadata sit under a compressed
+   grotesque display face. The grid is visible because a blueprint shows its
+   own construction.
+
+   What this is deliberately NOT: black background + huge white Helvetica +
+   one lime accent. That combination is itself a template now. The accent here
+   is an industrial signal orange, the ground is warm concrete rather than
+   sterile white, and the monospace layer carries real structural weight
+   instead of being decorative garnish.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ── Contrast poles ──────────────────────────────────────────────────────
+     Not #000/#fff. Pure black on pure white vibrates at these type sizes and
+     reads as cheap; a warm near-black against warm concrete reads as printed
+     matter, which is the brutalist reference point. */
+  --color-ink: #0a0a0b;
+  --color-ink-soft: #16161a;
+  --color-ink-line: #24242b;
+  --color-paper: #f4f1ea;
+  --color-paper-soft: #e6e2d8;
+  --color-paper-line: #d2ccbe;
+
+  /* ── The single high-energy accent (§1.1) ────────────────────────────────
+     Industrial signal orange. Chosen over the ubiquitous acid lime because
+     the subject's domain is infrastructure and alerting, and because lime-on-
+     black is the single most recognisable brutalist-template signature. */
+  --color-signal: #ff3b00;
+  --color-signal-bright: #ff5c2b;
+  --color-signal-dim: #c22c00;
+
+  /* Semantic surface tokens — remapped per theme in the blocks below, so no
+     component ever references a pole directly. */
+  --color-bg: var(--color-ink);
+  --color-bg-raised: var(--color-ink-soft);
+  --color-fg: var(--color-paper);
+  --color-fg-muted: #9a978e;
+  --color-fg-faint: #6a6862;
+  --color-line: var(--color-ink-line);
+  --color-line-strong: #3a3a44;
+
+  /* ── Display type scale — brutalist extremes (8–20vw) ────────────────────
+     clamp() so the scale survives 320px → 2560px without a breakpoint stack.
+     The vw term does the work; the rem bounds stop it clipping or exploding. */
+  --text-display-xl: clamp(3.5rem, 20vw, 22rem);
+  --text-display-lg: clamp(2.75rem, 13vw, 14rem);
+  --text-display-md: clamp(2.25rem, 9vw, 9rem);
+  --text-display-sm: clamp(1.75rem, 6vw, 5.5rem);
+
+  --text-hero: clamp(2rem, 7.5vw, 8rem);
+  --text-title: clamp(1.5rem, 3.4vw, 3.25rem);
+  --text-subtitle: clamp(1.125rem, 1.9vw, 1.75rem);
+  --text-body: clamp(1rem, 1.05vw, 1.1875rem);
+  --text-small: 0.9375rem;
+  --text-micro: 0.75rem;
+  --text-nano: 0.6875rem;
+
+  /* ── Tracking — negative at display sizes is the compression that makes
+     brutalist type read as one mass rather than a row of letters ────────── */
+  --tracking-display: -0.055em;
+  --tracking-display-tight: -0.07em;
+  --tracking-title: -0.03em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.08em;
+  --tracking-mono: 0.14em;
+
+  --leading-display: 0.82;
+  --leading-title: 0.95;
+  --leading-body: 1.6;
+
+  /* ── Hard edges. Brutalism uses border weight where other systems reach
+     for shadow and radius. Radius is 0 by default and stays that way. ───── */
+  --radius-none: 0px;
+  --radius-hair: 1px;
+
+  --border-hair: 1px;
+  --border-medium: 2px;
+  --border-heavy: 3px;
+  --border-brutal: 5px;
+
+  /* ── Spacing rhythm ─────────────────────────────────────────────────────*/
+  --spacing-gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+  --spacing-section: clamp(6rem, 14vh, 14rem);
+  --spacing-chapter: clamp(4rem, 10vh, 9rem);
+
+  /* ── Motion — read by BOTH GSAP and Motion via getComputedStyle, so the
+     two libraries cannot drift apart on feel (§P4.2) ───────────────────── */
+  --ease-brutal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-mechanical: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-instant: 0.12s;
+  --dur-quick: 0.24s;
+  --dur-base: 0.45s;
+  --dur-slow: 0.85s;
+  --dur-cinematic: 1.4s;
+
+  /* ── z-index scale ──────────────────────────────────────────────────────*/
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-cursor: 90;
+  --z-intro: 100;
+
+  /* ── Grain / texture ────────────────────────────────────────────────────*/
+  --grain-opacity: 0.055;
+  --scanline-opacity: 0.028;
+
+  --font-display: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --container-site: 1728px;
+}
+
+/* ── Light theme ───────────────────────────────────────────────────────────
+   Designed, not inverted (§P4.5). The dark theme is ink-on-void — a terminal.
+   The light theme is ink-on-concrete — a printed spec sheet. They share the
+   accent and the structure but not the mood, which is why the muted values
+   below are warm greys rather than the dark theme's values flipped. */
+[data-theme='light'] {
+  --color-bg: var(--color-paper);
+  --color-bg-raised: #ffffff;
+  --color-fg: var(--color-ink);
+  --color-fg-muted: #55524a;
+  --color-fg-faint: #837f74;
+  --color-line: var(--color-paper-line);
+  --color-line-strong: #b3ac9c;
+  --grain-opacity: 0.04;
+  --scanline-opacity: 0.02;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE LAYER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--color-line);
+  }
+
+  html {
+    /* Lenis owns scroll on the FULL path; native smooth would fight it (R4). */
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  /* WCAG 2.4.11 — Focus Not Obscured. Every anchor target clears the fixed
+     header, for native jumps and keyboard focus alike, not just Lenis. */
+  :where(section, article, h1, h2, h3, h4, [id]) {
+    scroll-margin-top: 6rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+    letter-spacing: var(--tracking-title);
+    line-height: var(--leading-title);
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+    margin: 0;
+  }
+
+  /* Focus ring: thick and unmissable. On a high-contrast brutalist surface a
+     1px outline disappears — and the direction wants hard, visible state. */
+  :focus-visible {
+    outline: var(--border-heavy) solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-paper);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* R13 — reserve space on reveal containers so SplitText cannot reflow the
+     page when webfonts settle. CLS budget is ≤0.02. */
+  [data-reveal] {
+    min-height: 1em;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* `font-display` and `font-mono` are generated automatically from the
+   --font-* entries in @theme above — declaring them again here as @utility
+   would define the same class twice. */
+
+/* The instrumentation voice — every label, index, coordinate and piece of
+   metadata on the site uses this. It is the structural counterweight that
+   keeps the display type from reading as a poster instead of a system. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-nano);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-fg-faint);
+  font-weight: 500;
+}
+
+@utility display-xl {
+  font-size: var(--text-display-xl);
+  letter-spacing: var(--tracking-display-tight);
+  line-height: var(--leading-display);
+  font-weight: 900;
+}
+
+@utility display-lg {
+  font-size: var(--text-display-lg);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  font-weight: 900;
+}
+
+@utility display-md {
+  font-size: var(--text-display-md);
+  letter-spacing: var(--tracking-display);
+  line-height: 0.9;
+  font-weight: 800;
+}
+
+/* The exposed grid — brutalism shows its construction. Sits behind content
+   at very low contrast; becomes a real design element at section boundaries. */
+@utility grid-exposed {
+  background-image:
+    linear-gradient(to right, var(--color-line) var(--border-hair), transparent var(--border-hair)),
+    linear-gradient(to bottom, var(--color-line) var(--border-hair), transparent var(--border-hair));
+  background-size:
+    calc(100% / 12) 100%,
+    100% 8rem;
+}
+
+@utility hairline {
+  border-top: var(--border-hair) solid var(--color-line);
+}
+
+@utility bleed-full {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* Theme-conditional visibility.
+   next-themes writes data-theme on <html> in a blocking script before first
+   paint, so these swap with no flash and without a render pass — which is why
+   the theme toggle needs no `mounted` state. The dark variant is the default
+   because the site's default theme is dark; sr-only labels use the same pair
+   so the accessible name always matches the icon. */
+.theme-icon-dark {
+  display: none;
+}
+.theme-icon-light {
+  display: block;
+}
+[data-theme='dark'] .theme-icon-dark {
+  display: block;
+}
+[data-theme='dark'] .theme-icon-light {
+  display: none;
+}
+.theme-icon-dark.sr-only,
+.theme-icon-light.sr-only {
+  display: none;
+}
+[data-theme='dark'] .theme-icon-dark.sr-only {
+  display: inline;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-theme='light'] .theme-icon-light.sr-only {
+  display: inline;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACCESSIBILITY & DEGRADATION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* REDUCED mode (§7). Transforms removed entirely; opacity only, ≤150ms.
+   Pinning is flattened by the motion layer, not here — but any residual
+   CSS animation is neutralised at the root so nothing slips through. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The in-app motion toggle mirrors the OS preference so a visitor can opt out
+   without changing system settings (WCAG 2.2.2 site-wide mechanism). */
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 150ms !important;
+}
+
+/* Grain, scanlines and glass are decorative treatments that become noise in
+   forced-colors mode. Strip them and let the UA palette through. */
+@media (forced-colors: active) {
+  [data-texture],
+  [data-grain],
+  [data-scanline] {
+    display: none !important;
+  }
+
+  * {
+    background-image: none !important;
+    backdrop-filter: none !important;
+  }
+
+  :focus-visible {
+    outline: 3px solid CanvasText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --grain-opacity: 0;
+    --scanline-opacity: 0;
+    --color-fg-muted: var(--color-fg);
+    --color-line: var(--color-line-strong);
+  }
+}

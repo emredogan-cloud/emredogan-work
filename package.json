@@ -1,0 +1,103 @@
+{
+  "name": "emredogan-work",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Awwwards-grade personal portfolio — desktop-first, WebGL-heavy, Technical Brutalist.",
+  "homepage": "https://emredogan.work",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test --project=a11y",
+    "analyze": "ANALYZE=true next build",
+    "size": "size-limit",
+    "lhci": "lhci autorun",
+    "validate:content": "node scripts/validate-content.mjs",
+    "verify:toolchain": "node scripts/verify-toolchain.mjs",
+    "verify": "npm run verify:toolchain && npm run typecheck && npm run lint && npm run validate:content && npm run test",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@gsap/react": "2.1.2",
+    "@react-three/drei": "10.7.7",
+    "@react-three/fiber": "9.7.0",
+    "@react-three/postprocessing": "3.0.4",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.0.0",
+    "clsx": "2.1.1",
+    "gsap": "3.15.0",
+    "lenis": "1.3.25",
+    "lucide-react": "1.28.0",
+    "maath": "0.10.8",
+    "next": "16.3.1",
+    "next-themes": "0.4.6",
+    "postprocessing": "6.39.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "tailwind-merge": "3.6.0",
+    "three": "0.185.1",
+    "three-custom-shader-material": "6.4.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.12.1",
+    "@commitlint/cli": "21.2.1",
+    "@commitlint/config-conventional": "21.2.2",
+    "@lhci/cli": "0.15.1",
+    "@next/bundle-analyzer": "16.3.1",
+    "@playwright/test": "1.62.1",
+    "@size-limit/file": "13.0.3",
+    "@tailwindcss/postcss": "4.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@types/three": "0.185.3",
+    "@vitejs/plugin-react": "6.0.5",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.3.1",
+    "eslint-config-prettier": "10.1.8",
+    "husky": "9.1.7",
+    "jsdom": "30.0.1",
+    "lint-staged": "17.3.0",
+    "prettier": "3.9.6",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "sharp": "0.35.3",
+    "size-limit": "13.0.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.65.0",
+    "vitest": "4.1.10"
+  },
+  "overrides": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "5.9.3",
+    "three": "0.185.1",
+    "sharp": "0.35.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mjs,js}": [
+      "eslint --fix --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{json,md,css}": [
+      "prettier --write"
+    ]
+  }
+}
