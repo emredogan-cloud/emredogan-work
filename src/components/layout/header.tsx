@@ -129,9 +129,17 @@ export function Header() {
       )}
       style={{ transitionTimingFunction: 'var(--ease-brutal)' }}
     >
+      {/* Always present, behind the bar. The bar itself only gains a border
+          and blur once scrolled, but the nav needs contrast from the first
+          frame — at the top of the page it sits directly over the 3D object. */}
+      <div
+        aria-hidden="true"
+        className="header-wash pointer-events-none absolute inset-x-0 top-0 h-32"
+      />
+
       <div
         className={cn(
-          'flex items-center justify-between gap-4 border-b px-[var(--spacing-gutter)] py-4 transition-colors duration-300',
+          'relative flex items-center justify-between gap-4 border-b px-[var(--spacing-gutter)] py-4 transition-colors duration-300',
           scrolled ? 'border-line bg-bg/85 backdrop-blur-xl' : 'border-transparent bg-transparent',
         )}
       >

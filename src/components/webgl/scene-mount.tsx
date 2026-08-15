@@ -84,11 +84,16 @@ export function WebGLStage() {
           would sit underneath the type it is meant to accompany — which is
           how text-over-WebGL contrast failures happen. */}
       <div
-        className="absolute inset-0 transition-opacity duration-700 lg:left-[38%]"
-        style={{
-          opacity: isHero ? 1 : 0.62,
-          transitionTimingFunction: 'var(--ease-cinematic)',
-        }}
+        className="webgl-stage absolute inset-0 transition-opacity duration-700 lg:left-[38%]"
+        style={
+          {
+            // Read by the lg breakpoint in globals.css. Below lg the class
+            // pins opacity low regardless, because there the scene sits
+            // directly behind the reading column.
+            '--stage-opacity': isHero ? 1 : 0.62,
+            transitionTimingFunction: 'var(--ease-cinematic)',
+          } as React.CSSProperties
+        }
       >
         {/* The poster is the LCP element: server-rendered, no JavaScript, and
             it simply stays put if WebGL never initialises — so failure is
@@ -110,15 +115,9 @@ export function WebGLStage() {
       </div>
 
       {/* Text-protection scrim. Measured rather than assumed: without it, body
-          copy over the bright side of the bloom drops below 4.5:1. It fades to
-          nothing well before the object, so the scene is never muted. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(100deg, var(--color-bg) 0%, var(--color-bg) 26%, color-mix(in oklab, var(--color-bg) 62%, transparent) 44%, transparent 62%)',
-        }}
-      />
+          copy over the bright side of the bloom drops below 4.5:1. Responsive —
+          see the .webgl-scrim rules in globals.css. */}
+      <div className="webgl-scrim absolute inset-0" />
     </div>
   );
 }
