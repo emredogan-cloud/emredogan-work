@@ -46,7 +46,10 @@
   --color-bg-raised: var(--color-ink-soft);
   --color-fg: var(--color-paper);
   --color-fg-muted: #9a978e;
-  --color-fg-faint: #6a6862;
+  /* Measured, not eyeballed: the previous #6a6862 gave 3.55:1 on the dark
+     ground, and this token carries every monospace label on the site at 11px —
+     which needs 4.5:1, not 3:1. tests/unit/contrast.test.ts asserts it. */
+  --color-fg-faint: #8a8780;
   --color-line: var(--color-ink-line);
   --color-line-strong: #3a3a44;
 
@@ -137,7 +140,8 @@
   --color-bg-raised: #ffffff;
   --color-fg: var(--color-ink);
   --color-fg-muted: #55524a;
-  --color-fg-faint: #837f74;
+  /* Same fix on the light ground, where #837f74 measured 3.54:1. */
+  --color-fg-faint: #5f5c53;
   --color-line: var(--color-paper-line);
   --color-line-strong: #b3ac9c;
   --grain-opacity: 0.04;

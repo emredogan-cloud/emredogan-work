@@ -172,12 +172,44 @@ function SceneSwitcher({
   );
 }
 
+/**
+ * Stops the render loop when nothing can see it.
+ *
+ * The scene is a fixed layer behind the page, so once the reader is into the
+ * opaque sections below the showcase it is completely covered — and a hidden
+ * tab can see even less. Rendering either case is pure main-thread cost for
+ * zero pixels, and it is exactly the cost Lighthouse charges to Total Blocking
+ * Time.
+ *
+ * This is not a fidelity reduction (§1.4): when the scene is visible it renders
+ * at full quality. It only declines to draw frames nobody is looking at.
+ */
+function RenderGate({ active }: { readonly active: boolean }) {
+  const { invalidate, setFrameloop } = useThree();
+
+  useEffect(() => {
+    const apply = () => {
+      const visible = active && document.visibilityState === 'visible';
+      setFrameloop(visible ? 'always' : 'never');
+      // One frame on resume, so the canvas is never stale for a beat.
+      if (visible) invalidate();
+    };
+    apply();
+    document.addEventListener('visibilitychange', apply);
+    return () => document.removeEventListener('visibilitychange', apply);
+  }, [active, invalidate, setFrameloop]);
+
+  return null;
+}
+
 interface CanvasRootProps {
   readonly accent: string;
   readonly reduced: boolean;
   readonly scene: SceneId;
   readonly progress: React.RefObject<number>;
   readonly interactive: boolean;
+  /** False once the scene is fully occluded by the opaque sections. */
+  readonly visible: boolean;
   readonly onReady?: () => void;
 }
 
@@ -187,6 +219,7 @@ export default function CanvasRoot({
   scene,
   progress,
   interactive,
+  visible,
   onReady,
 }: CanvasRootProps) {
   const { pointer, target } = usePointerRig();
@@ -274,6 +307,8 @@ export default function CanvasRoot({
         shadows={{ type: THREE.PCFShadowMap }}
       >
         <ContextGuard onLost={() => setFailed(true)} />
+        {/* REDUCED already renders a single frame; the gate governs the rest. */}
+        {!reduced ? <RenderGate active={visible} /> : null}
         <ShaderWarmup onReady={onReady} />
         {!reduced ? <PointerDamper pointer={pointer} target={target} /> : null}
 

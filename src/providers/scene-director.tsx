@@ -47,6 +47,16 @@ interface SceneDirectorValue {
   /** True once the canvas has painted a frame — lets posters fade out. */
   readonly live: boolean;
   readonly setLive: (value: boolean) => void;
+  /**
+   * Whether any scene-owning section is on screen.
+   *
+   * Everything below the showcase paints an opaque background, so once the
+   * reader is past it the fixed canvas is completely covered. Rendering then
+   * costs main-thread time for pixels nobody sees.
+   */
+  readonly sceneVisible: boolean;
+  /** Called by useSceneRegistration as sections enter and leave. */
+  readonly reportVisibility: (id: string, onScreen: boolean) => void;
 }
 
 const HERO_SCENE: SceneRequest = { scene: 'hero', accent: '#ff3b00', weight: 'hero' };
@@ -56,7 +66,12 @@ const SceneDirectorContext = createContext<SceneDirectorValue | null>(null);
 export function SceneDirectorProvider({ children }: { readonly children: ReactNode }) {
   const [active, setActiveState] = useState<SceneRequest>(HERO_SCENE);
   const [live, setLive] = useState(false);
+  const [sceneVisible, setSceneVisible] = useState(true);
   const progress = useRef(0);
+  // A set rather than a counter: observers can report the same section twice
+  // (initial callback plus a threshold crossing), and a counter would drift
+  // negative and permanently disable rendering.
+  const onScreen = useRef<Set<string>>(new Set());
 
   const setActive = useCallback((request: SceneRequest) => {
     setActiveState((current) =>
@@ -68,9 +83,24 @@ export function SceneDirectorProvider({ children }: { readonly children: ReactNo
     progress.current = value;
   }, []);
 
+  const reportVisibility = useCallback((id: string, visible: boolean) => {
+    if (visible) onScreen.current.add(id);
+    else onScreen.current.delete(id);
+    setSceneVisible(onScreen.current.size > 0);
+  }, []);
+
   const value = useMemo<SceneDirectorValue>(
-    () => ({ active, progress, setActive, setProgress, live, setLive }),
-    [active, setActive, setProgress, live],
+    () => ({
+      active,
+      progress,
+      setActive,
+      setProgress,
+      live,
+      setLive,
+      sceneVisible,
+      reportVisibility,
+    }),
+    [active, setActive, setProgress, live, sceneVisible, reportVisibility],
   );
 
   return <SceneDirectorContext.Provider value={value}>{children}</SceneDirectorContext.Provider>;

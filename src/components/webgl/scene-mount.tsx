@@ -35,9 +35,29 @@ const CanvasRoot = dynamic(() => import('./canvas-root'), {
   loading: () => null,
 });
 
+/**
+ * Positioning shared by the poster layer and the canvas layer.
+ *
+ * They are siblings rather than nested, so they must be positioned identically
+ * to stay registered. Offset right of centre on wide viewports: every section
+ * puts its reading column on the left, and a centred object would sit under
+ * the type it is meant to accompany.
+ */
+const STAGE_LAYER = 'webgl-stage absolute inset-0 transition-opacity duration-700 lg:left-[38%]';
+
+function stageStyle(isHero: boolean): React.CSSProperties {
+  return {
+    // Read by the lg breakpoint in globals.css. Below lg the class pins
+    // opacity low regardless, because there the scene sits directly behind
+    // the reading column.
+    '--stage-opacity': isHero ? 1 : 0.62,
+    transitionTimingFunction: 'var(--ease-cinematic)',
+  } as React.CSSProperties;
+}
+
 export function WebGLStage() {
   const { mode, resolved } = useExperienceMode();
-  const { active, progress, live, setLive } = useSceneDirector();
+  const { active, progress, live, setLive, sceneVisible } = useSceneDirector();
   const [idle, setIdle] = useState(false);
 
   // Stable identity: the canvas signals readiness from an effect, and an
@@ -74,33 +94,26 @@ export function WebGLStage() {
   const isHero = active.scene === 'hero';
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[var(--z-canvas)]"
-      data-webgl-stage
-    >
-      {/* Offset right of centre on wide viewports. Every section on this site
-          puts its primary reading column on the left, so a centred object
-          would sit underneath the type it is meant to accompany — which is
-          how text-over-WebGL contrast failures happen. */}
-      <div
-        className="webgl-stage absolute inset-0 transition-opacity duration-700 lg:left-[38%]"
-        style={
-          {
-            // Read by the lg breakpoint in globals.css. Below lg the class
-            // pins opacity low regardless, because there the scene sits
-            // directly behind the reading column.
-            '--stage-opacity': isHero ? 1 : 0.62,
-            transitionTimingFunction: 'var(--ease-cinematic)',
-          } as React.CSSProperties
-        }
-      >
-        {/* The poster is the LCP element: server-rendered, no JavaScript, and
-            it simply stays put if WebGL never initialises — so failure is
-            invisible rather than an error state (§10.9). */}
+    // Deliberately NOT aria-hidden. This container holds the focusable 3D
+    // control (role="application", arrow-key rotation), and marking the whole
+    // subtree hidden removes that control from the accessibility tree while
+    // leaving it in the tab order — a keyboard user lands on a stop that
+    // announces nothing. The genuinely decorative parts below carry their own
+    // aria-hidden instead.
+    <div className="pointer-events-none fixed inset-0 z-[var(--z-canvas)]" data-webgl-stage>
+      {/* The poster is the LCP element: server-rendered, no JavaScript, and it
+          simply stays put if WebGL never initialises — so failure is invisible
+          rather than an error state (§10.9). Purely decorative. */}
+      <div aria-hidden="true" className={STAGE_LAYER} style={stageStyle(isHero)}>
         <HeroPoster accent={active.accent} faded={live} />
+      </div>
 
-        {showCanvas ? (
+      {/* The canvas is a sibling of the poster, not a child of it — the poster
+          layer is aria-hidden and this one must not be, because it contains the
+          focusable 3D control. Both share the same positioning class so they
+          stay registered on top of one another. */}
+      {showCanvas ? (
+        <div className={STAGE_LAYER} style={stageStyle(isHero)}>
           <div className="pointer-events-auto absolute inset-0">
             <CanvasRoot
               accent={active.accent}
@@ -108,16 +121,17 @@ export function WebGLStage() {
               scene={active.scene}
               progress={progress}
               interactive={isHero}
+              visible={sceneVisible}
               onReady={handleReady}
             />
           </div>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       {/* Text-protection scrim. Measured rather than assumed: without it, body
           copy over the bright side of the bloom drops below 4.5:1. Responsive —
           see the .webgl-scrim rules in globals.css. */}
-      <div className="webgl-scrim absolute inset-0" />
+      <div aria-hidden="true" className="webgl-scrim absolute inset-0" />
     </div>
   );
 }

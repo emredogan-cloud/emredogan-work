@@ -27,7 +27,7 @@ export function useSceneRegistration(request: {
   readonly weight: ChapterConfig['weight'] | 'hero';
 }) {
   const ref = useRef<HTMLElement>(null);
-  const { setActive, setProgress } = useSceneDirector();
+  const { setActive, setProgress, reportVisibility } = useSceneDirector();
   const { scene, accent, weight } = request;
 
   useEffect(() => {
@@ -56,6 +56,20 @@ export function useSceneRegistration(request: {
     );
     observer.observe(element);
 
+    // A second, wider observer answers a different question: is this section
+    // anywhere on screen at all? The narrow centre band above decides which
+    // scene is the subject; this one decides whether the canvas should be
+    // rendering, which matters once the reader is past the showcase and the
+    // opaque sections cover it entirely.
+    const visibilityId = `${scene}:${element.id || 'hero'}`;
+    const presence = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) reportVisibility(visibilityId, entry.isIntersecting);
+      },
+      { threshold: 0, rootMargin: '10% 0px 10% 0px' },
+    );
+    presence.observe(element);
+
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;
@@ -73,9 +87,11 @@ export function useSceneRegistration(request: {
 
     return () => {
       observer.disconnect();
+      presence.disconnect();
+      reportVisibility(visibilityId, false);
       window.removeEventListener('scroll', onScroll);
     };
-  }, [scene, accent, weight, setActive, setProgress]);
+  }, [scene, accent, weight, setActive, setProgress, reportVisibility]);
 
   return ref;
 }
