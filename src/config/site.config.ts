@@ -7,10 +7,23 @@
 /**
  * Canonical production origin.
  *
- * `emredogan.work` (apex) is canonical; `www` redirects to it. Vercel sets
- * VERCEL_ENV/VERCEL_URL on preview deployments, where using the production
- * origin would make previews advertise canonical URLs pointing at production
- * and invite the wrong page into the index.
+ * `www.emredogan.work` is canonical and `emredogan.work` issues a permanent
+ * 308 to it — that redirect is configured at the Vercel project level and is
+ * the standard, SEO-correct arrangement.
+ *
+ * The canonical here must match the origin that actually *serves*, not the one
+ * the domain is colloquially called. Pointing canonical tags at the bare apex
+ * while the apex redirects away produces a redirect/canonical conflict: a
+ * crawler follows apex → www, finds a canonical pointing back to apex, follows
+ * it again, and the signals argue with each other.
+ *
+ * To make the bare apex canonical instead, flip the primary domain in Vercel →
+ * Project → Domains (the CLI cannot change redirect direction) and change this
+ * one constant. Nothing else needs to move: every canonical URL, the sitemap,
+ * robots, JSON-LD and the OG tags all derive from here.
+ *
+ * Preview deployments deliberately advertise their own origin — using the
+ * production one there would invite the wrong page into the index.
  */
 function resolveSiteUrl(): string {
   const explicit = process.env['NEXT_PUBLIC_SITE_URL'];
@@ -22,7 +35,7 @@ function resolveSiteUrl(): string {
     return `https://${vercelUrl}`;
   }
 
-  return 'https://emredogan.work';
+  return 'https://www.emredogan.work';
 }
 
 export const siteConfig = {
