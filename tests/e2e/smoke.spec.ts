@@ -27,8 +27,8 @@ test.describe('page structure', () => {
       await expect(page.locator(`section#${id}`)).toHaveAttribute('aria-labelledby', /.+/);
     }
 
-    // All nine chapters are real DOM, not canvas-only (§P12.4).
-    await expect(page.locator('article[id^="project-"]')).toHaveCount(9);
+    // All eight chapters are real DOM, not canvas-only (§P12.4).
+    await expect(page.locator('article[id^="project-"]')).toHaveCount(8);
   });
 
   test('heading levels descend without skipping', async ({ page }) => {

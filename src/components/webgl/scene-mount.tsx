@@ -13,7 +13,7 @@ import { HeroPoster } from './poster';
  * Mounted exactly once, at the layout level, as a fixed full-viewport layer
  * behind the content. Sections never mount canvases; they ask the scene
  * director for a scene and this renders it. That is what holds the live
- * context count at one across a hero, nine chapters and a certificates
+ * context count at one across a hero, eight chapters and a certificates
  * experience (R3).
  *
  * Three separate deferrals, deliberately not collapsed:

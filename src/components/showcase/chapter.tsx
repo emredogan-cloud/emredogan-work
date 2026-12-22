@@ -11,7 +11,7 @@ import { cn } from '@/lib/cn';
 /**
  * The chapter framework — ROADMAP §P12.1.
  *
- * Nine chapters are nine configurations of this component, not nine bespoke
+ * Eight chapters are eight configurations of this component, not eight bespoke
  * implementations. Each supplies its own scene, accent and narrative; the
  * scaffold supplies the choreography, the layout rhythm and the accessibility
  * guarantees.
@@ -28,7 +28,7 @@ import { cn } from '@/lib/cn';
  *           that would mean there was no point rendering it.
  *
  * Alternating the two also gives the section its rhythm: scene, detail, scene,
- * detail — rather than nine simultaneous peaks (§P13.2).
+ * detail — rather than eight simultaneous peaks (§P13.2).
  *
  * §P12.4 shapes everything else: all meaning lives in real, focusable DOM. The
  * canvas is decorative and aria-hidden, so the showcase is fully comprehensible

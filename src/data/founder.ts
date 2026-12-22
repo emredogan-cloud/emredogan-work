@@ -11,7 +11,7 @@ import type {
 /**
  * Founder content (ROADMAP §P0).
  *
- * Every claim here traces to something on disk: git history across six
+ * Every claim here traces to something on disk: git history across five
  * repositories, project manifests, architecture documents, and the subject's
  * own prior written work. Where evidence was thin, the copy says less rather
  * than more — the failure mode being avoided is the generic portfolio voice,
@@ -33,8 +33,8 @@ export const founder = {
     'I build production systems where a language model is the least trustworthy component — and the architecture is what makes the result safe to ship.',
   bio: [
     'Nineteen. Self-taught, two years in, no computer science degree. The early work happened around 01:30 bakery shifts and high-school exams — that is part of the record, but it is not the interesting part.',
-    'The interesting part is what the code does. Nine projects, six of them under version control, roughly sixteen hundred commits between February and August 2026. Three are live on their own domains. One shipped to a production mobile release track.',
-    'The through-line is narrow and deliberate: probabilistic systems constrained by deterministic ones. A hardcoded emergency check that runs before the model. A scoring engine the model is only allowed to narrate. A remediation playbook that writes the destructive command so the model never can.',
+    'The interesting part is what the code does. Eight projects, five of them under version control, roughly fifteen hundred commits between February and August 2026. Three are live on their own domains.',
+    'The through-line is narrow and deliberate: probabilistic systems constrained by deterministic ones. A scoring engine the model is only allowed to narrate. A remediation playbook that writes the destructive command so the model never can.',
     'Every production resource is provisioned in Terraform. If it cannot be re-created from a repository, I do not consider it deployed.',
   ],
   email: 'emre30283@gmail.com',
@@ -127,16 +127,6 @@ export const timeline = [
     evidence: ['604 commits', 'Build 1.0.0+40'],
   },
   {
-    id: 'pawdoc',
-    start: '2026-05',
-    end: null,
-    period: 'May 2026 — present',
-    title: 'PawDoc',
-    context: 'Safety-critical AI · production release',
-    body: 'A pet-health triage product where a false negative is the primary business risk, so the emergency path is hardcoded, mirrored on-device for offline use, and kept in parity across three languages by a test. Reached an approved production release build in August.',
-    evidence: ['118 commits', 'Release 1.0.0+8'],
-  },
-  {
     id: 'tayfa',
     start: '2026-06',
     end: '2026-07',
@@ -203,7 +193,7 @@ export const skillGroups = [
     category: 'Practice',
     caption: 'The parts that are invisible until they are missing.',
     skills: [
-      { label: 'Conventional commits', note: '~1,600 across six repos' },
+      { label: 'Conventional commits', note: '~1,500 across five repos' },
       { label: 'CI quality gates', note: 'Green before progress' },
       { label: 'ADRs', note: 'Decisions written down' },
       { label: 'Playwright / Vitest', note: 'E2E and unit' },
@@ -281,17 +271,6 @@ export const credentials = [
       'Learning platform taken from first commit to a live production domain in twenty-eight days.',
     verifyUrl: 'https://www.ehliyetegitim.com',
     credentialId: null,
-  },
-  {
-    id: 'shipped-pawdoc',
-    kind: 'shipped',
-    title: 'PawDoc — production release build',
-    issuer: 'Self-issued · source publicly auditable',
-    date: 'Aug 2026',
-    detail:
-      'Safety-critical mobile product at approved production release 1.0.0+8, with the full source open for inspection.',
-    verifyUrl: 'https://github.com/emredogan-cloud/PawDoc',
-    credentialId: '1.0.0+8',
   },
 ] as const satisfies readonly Credential[];
 

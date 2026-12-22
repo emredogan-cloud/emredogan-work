@@ -23,7 +23,7 @@ caught rather than a hypothetical:
   `overflow: hidden`, which clipped the breve off the ğ — silently rendering the
   owner's own name wrong. The split now reverts on completion, and the spec
   asserts the character survives.
-- **Exactly one canvas after traversing all nine chapters, forward and back.**
+- **Exactly one canvas after traversing all eight chapters, forward and back.**
   Per-chapter canvases exceed the browser's WebGL context cap, and the failure
   is earlier sections turning black on scroll-back — intermittent and nearly
   impossible to catch in review.
@@ -42,7 +42,7 @@ caught rather than a hypothetical:
 | `reduced-motion`   | A visitor who opted out of motion must still get the whole site                         |
 | `no-js`            | Proves the narrative survives with no client bundle — which is also what a crawler sees |
 
-The `no-js` project is the important one. It asserts all nine projects render
+The `no-js` project is the important one. It asserts all eight projects render
 with their full four-beat narrative, that the credentials section still
 distinguishes held from planned, and that **zero** Three.js requests occur.
 

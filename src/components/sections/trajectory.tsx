@@ -31,7 +31,7 @@ export function Trajectory() {
             <>
               Six months,
               <br />
-              <span className="text-signal">six systems.</span>
+              <span className="text-signal">five systems.</span>
             </>
           }
         />

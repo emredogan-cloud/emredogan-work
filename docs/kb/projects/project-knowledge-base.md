@@ -8,21 +8,21 @@ evidence, the evidence won.
 
 ## Verification performed
 
-| Check                            | Result                                                                                                                                  |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `https://cloudwastehunter.io`    | 200                                                                                                                                     |
-| `https://vibingcoderai.com`      | 200                                                                                                                                     |
-| `https://www.ehliyetegitim.com`  | 200                                                                                                                                     |
-| `https://coachscore.app`         | no response (timeout) — **not** presented as live                                                                                       |
-| Play listing `app.pawdoc`        | 404 — public listing not resolving; not claimed                                                                                         |
-| Repo visibility (`gh repo view`) | PawDoc, FormAI, ehliyet-akademi, tayfa, coachscore **public**; aws-waste-hunter, VibingCodeAI **private** — private ones are not linked |
+| Check                            | Result                                                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `https://cloudwastehunter.io`    | 200                                                                                                                             |
+| `https://vibingcoderai.com`      | 200                                                                                                                             |
+| `https://www.ehliyetegitim.com`  | 200                                                                                                                             |
+| `https://coachscore.app`         | no response (timeout) — **not** presented as live                                                                               |
+| Play listing `app.pet-triage`    | 404 — public listing not resolving; not claimed                                                                                 |
+| Repo visibility (`gh repo view`) | FormAI, ehliyet-akademi, tayfa, coachscore **public**; aws-waste-hunter, VibingCodeAI **private** — private ones are not linked |
 
 ## Flagship ranking, with reasoning
 
 Ranked by _innovation strength × narrative clarity × visual potential_, not by
 recency or file count.
 
-1. **PawDoc** — the strongest engineering argument in the portfolio. A safety
+1. **Pet Triage** — the strongest engineering argument in the portfolio. A safety
    rail that executes before the model, kept in parity across three languages
    by a test, is a genuinely unusual decision and it is verifiable in a public
    repository. Highest business risk, highest care taken.

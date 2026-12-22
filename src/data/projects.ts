@@ -1,7 +1,7 @@
 import type { Project } from '@/types/content';
 
 /**
- * The nine projects, reconstructed from the source repositories themselves —
+ * The eight projects, reconstructed from the source repositories themselves —
  * manifests, module graphs, git history, architecture docs and live HTTP
  * checks — not from README marketing copy.
  *
@@ -22,67 +22,6 @@ import type { Project } from '@/types/content';
  *    so no route, filename or asset path is ever derived from a directory name.
  */
 export const projects = [
-  // ───────────────────────────────────────────────────────────────────────────
-  {
-    slug: 'pawdoc',
-    name: 'PawDoc',
-    tagline: 'AI pet-health triage where the safety rail runs before the model does.',
-    narrativeHook:
-      'The emergency keyword list is written three times — in Dart, Python and TypeScript — and a test fails the build if the three ever disagree.',
-    summary:
-      'A pet owner describes a symptom, or photographs it, and PawDoc returns a triage decision: get help now, call today, or watch and re-check. It is a safety-critical product, so the architecture treats the language model as the least trustworthy component in the system and constrains it accordingly.',
-    role: 'Founder · Sole engineer',
-    year: '2026',
-    status: 'released',
-    statusNote:
-      'Google Play production release build 1.0.0+8, approved 15 Aug 2026. Public store listing had not yet resolved when this page was built.',
-    stack: [
-      'flutter',
-      'dart',
-      'riverpod',
-      'python',
-      'fastapi',
-      'supabase',
-      'postgres',
-      'deno',
-      'claude',
-      'gemini',
-      'cloudflare',
-      'sentry',
-      'posthog',
-    ],
-    beats: {
-      problem:
-        'Owners cannot tell an emergency from a nuisance, and the internet answers both the same way. A false negative — telling someone their animal is fine when it is not — is the single worst thing this product can do.',
-      architecture:
-        'A Flutter client, a Python FastAPI analysis service, Supabase Postgres with row-level security on every user table, roughly thirteen Deno edge functions, and Cloudflare R2 for image and video objects. Analysis tiers from Gemini to Claude.',
-      innovation:
-        'A hardcoded emergency-keyword override executes before any model call and is mirrored client-side so it still works offline. The keyword lists live in three languages — safety.py, emergency_keywords.mjs, emergency_keywords.dart — and a parity test fails the build if they drift apart.',
-      outcome:
-        'Structured JSON output only, temperature 0.1, a confidence floor below which the answer becomes "not enough information", and an action ladder with no "do nothing" rung. The model never names a condition and never says "normal".',
-    },
-    highlights: [
-      'Emergency override runs before the AI, not after it — and is mirrored on-device so it survives an offline cold start.',
-      'The AnalysisResult contract is frozen across Dart, Python and TypeScript; all three change together or not at all.',
-      'Row-level security on every user table with both USING and WITH CHECK, verified by a scripted RLS test against a real database.',
-      'Disclaimers are injected server-side. The client only gates on the flag, so it cannot render a result without one.',
-      'A safety-critical defect found during device QA — Emergency unreachable on an offline cold start — was fixed and regression-tested rather than noted.',
-    ],
-    metrics: [
-      { value: '118', label: 'commits' },
-      { value: '3', label: 'languages kept in parity' },
-      { value: '0.1', label: 'model temperature' },
-      { value: '13', label: 'edge functions' },
-    ],
-    links: [
-      { label: 'Repository', href: 'https://github.com/emredogan-cloud/PawDoc', kind: 'repo' },
-    ],
-    visuals: [],
-    chapter: { scene: 'triage-gate', accent: '#FF3B00', weight: 'flagship' },
-    featured: true,
-    order: 1,
-  },
-
   // ───────────────────────────────────────────────────────────────────────────
   {
     slug: 'cloud-waste-hunter',
@@ -137,7 +76,7 @@ export const projects = [
     visuals: [],
     chapter: { scene: 'cost-lattice', accent: '#FF8A00', weight: 'flagship' },
     featured: true,
-    order: 2,
+    order: 1,
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -192,7 +131,7 @@ export const projects = [
     visuals: [],
     chapter: { scene: 'prompt-forge', accent: '#00D4FF', weight: 'flagship' },
     featured: true,
-    order: 3,
+    order: 2,
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -254,7 +193,7 @@ export const projects = [
     visuals: [],
     chapter: { scene: 'pose-skeleton', accent: '#B4FF00', weight: 'feature' },
     featured: true,
-    order: 4,
+    order: 3,
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -317,7 +256,7 @@ export const projects = [
     visuals: [],
     chapter: { scene: 'memory-curve', accent: '#7C5CFF', weight: 'feature' },
     featured: true,
-    order: 5,
+    order: 4,
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -362,7 +301,7 @@ export const projects = [
     visuals: [],
     chapter: { scene: 'score-lattice', accent: '#FFB800', weight: 'support' },
     featured: false,
-    order: 6,
+    order: 5,
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -406,7 +345,7 @@ export const projects = [
     visuals: [],
     chapter: { scene: 'agent-loop', accent: '#00FFA3', weight: 'support' },
     featured: false,
-    order: 7,
+    order: 6,
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -452,7 +391,7 @@ export const projects = [
     visuals: [],
     chapter: { scene: 'proximity-graph', accent: '#FF2E88', weight: 'support' },
     featured: false,
-    order: 8,
+    order: 7,
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -495,7 +434,7 @@ export const projects = [
     visuals: [],
     chapter: { scene: 'codex-pages', accent: '#E8C547', weight: 'support' },
     featured: false,
-    order: 9,
+    order: 8,
   },
 ] as const satisfies readonly Project[];
 

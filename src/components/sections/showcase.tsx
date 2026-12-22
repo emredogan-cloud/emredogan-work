@@ -5,7 +5,7 @@ import { Chapter } from '@/components/showcase/chapter';
 /**
  * The showcase — ROADMAP §P12, the flagship phase.
  *
- * Nine interactive case studies rather than a card grid. The section itself is
+ * Eight interactive case studies rather than a card grid. The section itself is
  * a Server Component: the chapters' narrative content is in the initial HTML,
  * and only the scene registration inside each chapter is client-side. That is
  * what lets the whole showcase satisfy the STATIC-mode criterion — complete

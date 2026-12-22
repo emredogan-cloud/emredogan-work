@@ -16,17 +16,16 @@ test.describe('graceful degradation', () => {
     await page.goto('/');
 
     // Every project, with its real content — not a "enable JS" placeholder.
-    await expect(page.locator('article[id^="project-"]')).toHaveCount(9);
+    await expect(page.locator('article[id^="project-"]')).toHaveCount(8);
     // Scoped to the chapter itself — each project name also appears in the
     // timeline and the credentials list, so an unscoped text match is
     // ambiguous by design rather than by accident.
-    await expect(page.locator('#project-pawdoc').getByText('PawDoc').first()).toBeVisible();
     await expect(
       page.locator('#project-cloud-waste-hunter').getByText('Cloud Waste Hunter').first(),
     ).toBeVisible();
 
     // The four beats are server-rendered, so the argument survives.
-    await expect(page.getByText(/Emergency override runs before the AI/i).first()).toBeVisible();
+    await expect(page.getByText(/The LLM is explanation-only/i).first()).toBeVisible();
 
     // Credentials are honest with no client code running.
     await expect(page.getByText(/Planned, not yet held/i)).toBeVisible();

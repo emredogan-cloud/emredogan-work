@@ -16,7 +16,7 @@ appear anywhere in this repository:
 
 - `~/Downloads/github-recovery-codes.txt`, `~/Documents/github-token` — credentials
 - `~/Documents/backup/emre_accessKeys.csv`, `GOOGLE_CLIENT.json`, `PRİVATE_ENV_V2.txt` — credentials
-- `PawDoc/client_secret_*.json`, `PawDoc/doppler.env`, `PawDoc/pawdoc-prod-*.json` — service credentials
+- `Pet Triage/client_secret_*.json`, `Pet Triage/doppler.env`, `Pet Triage/pet-triage-prod-*.json` — service credentials
 - `~/Downloads/HesapEkstresi.pdf`, `TelefonFaturası.pdf` — financial records
 - `~/Downloads/yerlesim-yeri-ve-diger-adres.pdf`, `~/Documents/backup/YerleşimYeriBelgesi.pdf` — home address
 - `~/Downloads/ogrenci_belgesi_*.pdf` — student document; filename contains an identifier
@@ -51,7 +51,7 @@ From `git rev-list --count` and `git log --reverse` on each repository:
 | Cloud Waste Hunter | 2026-02-12   | 2026-06-03  | 510     |
 | Vibing Coder AI    | 2026-04-09   | 2026-05-14  | 89      |
 | FormAI             | 2026-04-16   | 2026-08-11  | 604     |
-| PawDoc             | 2026-05-27   | 2026-08-15  | 118     |
+| Pet Triage         | 2026-05-27   | 2026-08-15  | 118     |
 | Tayfa              | 2026-06-28   | 2026-07-01  | 53      |
 | Ehliyet Akademi    | 2026-07-14   | 2026-08-11  | 261     |
 
@@ -64,13 +64,13 @@ The strongest finding in this investigation is a **single architectural position
 applied consistently across unrelated products**: probabilistic systems are
 constrained by deterministic ones.
 
-| Project            | How the position shows up                                                                                                                                                                                                                              | Evidence                                          |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
-| PawDoc             | Hardcoded emergency-keyword override runs _before_ any model call; lists triplicated across Dart/Python/TS and parity-tested; confidence floor → "insufficient information"; action ladder with no "do nothing" rung; disclaimers injected server-side | `PawDoc/CLAUDE.md` "Conventions (non-negotiable)" |
-| Cloud Waste Hunter | "AI advisor … explanation-only LLM … CLI remediation commands come from a deterministic playbook engine, never the model"                                                                                                                              | `Cloud-Waste-Hunter/README.md`                    |
-| CoachScore         | Deterministic engine grades seven dimensions; "an LLM (Claude) drafts the diagnosis + roadmap from the exact computed numbers"; a human verifies before delivery                                                                                       | `CoachScore-app/coachscore/README.md`             |
-| NOVA               | "verify-don't-assume actuation — real machine verifiers"; deny-first confirmation parser; OUTWARD no-retry                                                                                                                                             | `android-agent/10_EXECUTIVE_SUMMARY.md`           |
-| VibingCoderAI      | Credit reservation/refund atomic under DynamoDB optimistic concurrency so a failed model call cannot silently consume balance                                                                                                                          | `Vibing-Coder-AI/README.md`                       |
+| Project            | How the position shows up                                                                                                                                                                                                                              | Evidence                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| Pet Triage         | Hardcoded emergency-keyword override runs _before_ any model call; lists triplicated across Dart/Python/TS and parity-tested; confidence floor → "insufficient information"; action ladder with no "do nothing" rung; disclaimers injected server-side | `Pet Triage/CLAUDE.md` "Conventions (non-negotiable)" |
+| Cloud Waste Hunter | "AI advisor … explanation-only LLM … CLI remediation commands come from a deterministic playbook engine, never the model"                                                                                                                              | `Cloud-Waste-Hunter/README.md`                        |
+| CoachScore         | Deterministic engine grades seven dimensions; "an LLM (Claude) drafts the diagnosis + roadmap from the exact computed numbers"; a human verifies before delivery                                                                                       | `CoachScore-app/coachscore/README.md`                 |
+| NOVA               | "verify-don't-assume actuation — real machine verifiers"; deny-first confirmation parser; OUTWARD no-retry                                                                                                                                             | `android-agent/10_EXECUTIVE_SUMMARY.md`               |
+| VibingCoderAI      | Credit reservation/refund atomic under DynamoDB optimistic concurrency so a failed model call cannot silently consume balance                                                                                                                          | `Vibing-Coder-AI/README.md`                           |
 
 He states it himself in one line, which is why it became the site's thesis:
 

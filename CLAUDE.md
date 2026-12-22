@@ -11,7 +11,7 @@ alternative failed somewhere, and the comment at the failure site explains it.
 and `eslint.config.mjs` enforces that with a `no-restricted-syntax` rule.
 
 Browsers cap live WebGL contexts (commonly 8–16) and silently destroy the
-oldest when the cap is exceeded. A hero, nine project chapters and a
+oldest when the cap is exceeded. A hero, eight project chapters and a
 certificates scene with a canvas each would blow past it, and the failure looks
 like earlier sections turning black on scroll-back — intermittent and almost
 impossible to reproduce deliberately.
