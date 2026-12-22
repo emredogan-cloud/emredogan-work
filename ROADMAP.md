@@ -581,7 +581,7 @@ Understand every project that will appear in the portfolio well enough to presen
 | #   | Project             | Path                                                               | Source files | Git history |
 | --- | ------------------- | ------------------------------------------------------------------ | ------------ | ----------- |
 | 1   | FormAI Fitness Koçu | `/home/emre/Downloads/FormAI-FitnessKoçu`                          | 456          | ✅          |
-| 2   | PawDoc              | `/home/emre/Downloads/PawDoc`                                      | 287          | ✅          |
+| 2   | Pet Triage          | `/home/emre/Downloads/Pet Triage`                                  | 287          | ✅          |
 | 3   | My Digital Book     | `/home/emre/Downloads/MY-DİGİTAL-BOOK`                             | 153          | ✗           |
 | 4   | Ehliyet Akademi     | `/home/emre/Downloads/OTHER-RESEARCH/other_report/ehliyet-akademi` | **2,413**    | ✅          |
 | 5   | Android Agent       | `/home/emre/Downloads/OTHER-RESEARCH/android-agent`                | 101          | ✗           |
@@ -860,7 +860,7 @@ A validated, typed content layer sourced from the knowledge bases. No component 
 
 1. **`src/types/content.ts`** — readonly domain types: `Project` (with `slug`, `featured`, `chapterConfig`, `narrativeBeats`, `stack: TechId[]`, `links`, `visuals` with capture tier), `ExperienceItem`, `SkillCategory`/`Skill`, `TechStackItem`, `SocialLink`, `Certificate`, `FounderProfile`.
 2. **`src/data/*.ts`** — populated **from `docs/kb/`**, each `as const satisfies readonly T[]`. `satisfies` not `:`, so literal types survive for downstream inference.
-3. **ASCII slugs fixed here** (R14) — `formai-fitness-kocu`, `pawdoc`, `my-digital-book`, `ehliyet-akademi`, `android-agent`, `coachscore`, `social-meeting-app`, `cloud-waste-hunter`, `vibing-coder-ai`. Routes, filenames, and asset paths derive from these, never from the source directory names.
+3. **ASCII slugs fixed here** (R14) — `formai-fitness-kocu`, `pet-triage`, `my-digital-book`, `ehliyet-akademi`, `android-agent`, `coachscore`, `social-meeting-app`, `cloud-waste-hunter`, `vibing-coder-ai`. Routes, filenames, and asset paths derive from these, never from the source directory names.
 4. **`src/lib/schemas.ts`** — zod schemas mirroring the types.
 5. **`scripts/validate-content.mjs`** — parses all data through the schemas; non-zero exit on failure; wired into CI.
 6. **Selector helpers** in `src/data/index.ts` — `getFeaturedProjects()`, `getShowcaseChapters()`, `getProjectsByTech()`, `getSkillsByCategory()`, `getSortedExperience()`, `getCertificates()`. Pure, unit-tested; no section component contains filtering logic.

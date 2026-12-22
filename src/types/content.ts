@@ -70,7 +70,7 @@ export interface NarrativeBeats {
 export interface ChapterConfig {
   /** Which scene implementation renders this chapter. */
   readonly scene:
-    | 'triage-gate' // PawDoc — deterministic gate in front of a probabilistic field
+    | 'triage-gate' // deterministic gate in front of a probabilistic field (no chapter uses it now)
     | 'cost-lattice' // Cloud Waste Hunter — resource grid, waste burning off
     | 'prompt-forge' // VibingCoderAI — unstructured input crystallising into structure
     | 'pose-skeleton' // FormAI — pose landmark rig
@@ -83,7 +83,7 @@ export interface ChapterConfig {
   readonly accent: string;
   /** Scene intensity — drives particle counts and camera travel. Flagships
    *  earn the full treatment; supporting projects stay lighter so the
-   *  showcase has rhythm rather than nine peaks (§P13). */
+   *  showcase has rhythm rather than eight peaks (§P13). */
   readonly weight: 'flagship' | 'feature' | 'support';
 }
 

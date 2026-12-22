@@ -29,7 +29,7 @@ describe('project selectors', () => {
   });
 
   it('finds a project by slug and returns undefined for an unknown one', () => {
-    expect(getProjectBySlug('pawdoc')?.name).toBe('PawDoc');
+    expect(getProjectBySlug('cloud-waste-hunter')?.name).toBe('Cloud Waste Hunter');
     expect(getProjectBySlug('does-not-exist')).toBeUndefined();
   });
 

@@ -19,7 +19,7 @@ test.describe('WebGL architecture', () => {
     await page.goto('/');
     await expect(page.locator('canvas')).toHaveCount(1, { timeout: 20_000 });
 
-    // Forward through all nine chapters and back — the exact traversal that
+    // Forward through all eight chapters and back — the exact traversal that
     // exhausts the browser's context budget if each chapter owned a canvas.
     //
     // Scrolling is done inside one page.evaluate rather than through

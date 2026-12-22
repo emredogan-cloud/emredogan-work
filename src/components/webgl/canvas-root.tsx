@@ -18,7 +18,7 @@ import type { SceneId } from '@/providers/scene-director';
  * This is the only file permitted to render <Canvas>; eslint.config.mjs
  * enforces that with a no-restricted-syntax rule. The reason is not tidiness:
  * browsers cap live WebGL contexts (commonly 8–16) and silently kill the
- * oldest when the cap is exceeded. With a hero, nine project chapters and a
+ * oldest when the cap is exceeded. With a hero, eight project chapters and a
  * certificates scene, one canvas each would blow straight through it, and the
  * failure presents as earlier sections going black on scroll-back —
  * intermittent, hard to reproduce, and fatal on a portfolio.

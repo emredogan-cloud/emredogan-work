@@ -14,7 +14,7 @@ import type { ChapterConfig } from '@/types/content';
 /**
  * Scene director — ROADMAP §P10.1 and §P12.1, risk R3.
  *
- * The roadmap allows two ways to give nine chapters their own 3D while keeping
+ * The roadmap allows two ways to give eight chapters their own 3D while keeping
  * one WebGL context: drei `<View>` viewport scoping, or "a single scene graph
  * whose contents swap on scroll". This is the second.
  *

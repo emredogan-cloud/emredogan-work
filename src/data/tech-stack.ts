@@ -6,7 +6,7 @@ import type { TechStackItem } from '@/types/content';
  * here fails typecheck rather than rendering an empty chip in production.
  *
  * Every entry appears because it was found in a real manifest, lockfile or
- * infrastructure definition in one of the nine repositories.
+ * infrastructure definition in one of the eight repositories.
  */
 export const techStack = [
   // ── Languages ─────────────────────────────────────────────────────────────

@@ -6,15 +6,15 @@ import * as THREE from 'three';
 import type { SceneId } from '@/providers/scene-director';
 
 /**
- * The nine chapter scenes — ROADMAP §P12.2.
+ * The chapter scenes — ROADMAP §P12.2.
  *
  * Each one is a visual argument about what its project actually is, derived
  * from the architecture found in that repository. Explicitly not one scene
  * with the accent colour swapped: a gate that stops a particle storm and a
- * lattice of cost cells are different *ideas*, because PawDoc and Cloud Waste
- * Hunter solve different problems.
+ * lattice of cost cells are different *ideas*, because the projects behind them
+ * solve different problems.
  *
- * All nine share:
+ * They all share:
  *  • the same instanced-mesh strategy, so geometry and material count stays
  *    flat as chapters are added (R5 — a shared pool compiles once);
  *  • disposal in the matching cleanup (R8);
@@ -22,7 +22,7 @@ import type { SceneId } from '@/providers/scene-director';
  *
  * Depth is proportional to prominence, per §P12.2: flagships get the full
  * treatment, supporting projects a lighter one inside the same framework — so
- * the showcase has rhythm instead of nine simultaneous peaks (§P13).
+ * the showcase has rhythm instead of eight simultaneous peaks (§P13).
  */
 
 interface SceneProps {
@@ -42,7 +42,7 @@ function seeded(seed: number) {
   };
 }
 
-// ── PawDoc — a deterministic gate in front of a probabilistic storm ─────────
+// ── A deterministic gate in front of a probabilistic storm ──────────────────
 function TriageGate({ accent, reduced }: SceneProps) {
   const stormRef = useRef<THREE.InstancedMesh>(null);
   const gateRef = useRef<THREE.Group>(null);
@@ -83,7 +83,7 @@ function TriageGate({ accent, reduced }: SceneProps) {
       // Symptoms stream toward the patient. The gate sits at z = 0.
       let z = s.z + ((t * s.speed) % 6);
       // Everything stops at the gate — nothing crosses without being checked.
-      // That is the entire safety architecture of PawDoc, rendered.
+      // That is the entire safety architecture, rendered.
       const blocked = z > -0.08;
       if (blocked) z = -0.08;
 

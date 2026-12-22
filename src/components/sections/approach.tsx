@@ -7,7 +7,7 @@ import { Reveal } from '@/components/motion/reveal';
  *
  * Deliberately not a biography. The evidence gathered in P0 showed that this
  * subject's distinguishing trait is a repeated architectural position, applied
- * consistently across nine unrelated products — so the section leads with the
+ * consistently across eight unrelated products — so the section leads with the
  * position and lets the biography sit underneath it as supporting material.
  */
 export function Approach() {

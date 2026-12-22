@@ -20,7 +20,7 @@ Desktop-first, WebGL-heavy, and built so that every claim on it can be checked.
 
 ## What this is
 
-A single-page portfolio built as its own technical demonstration. Nine projects
+A single-page portfolio built as its own technical demonstration. Eight projects
 are presented as interactive case studies rather than cards, each driving a
 distinct 3D scene derived from what that project actually does — a deterministic
 gate holding back a particle storm for a safety-critical triage app, a lattice
@@ -34,7 +34,7 @@ held, it is labelled a target and styled as an outline, never as a credential.
 
 ## Architecture
 
-### One WebGL context, nine scenes
+### One WebGL context, eight scenes
 
 The single most important constraint. Browsers cap live WebGL contexts and
 silently kill the oldest when exceeded; a canvas per chapter exceeds it and
@@ -58,7 +58,7 @@ produces sections that turn black on scroll-back.
 ```
 
 Enforced two ways: an ESLint rule fails any `<Canvas>` outside
-`canvas-root.tsx`, and an E2E spec traverses all nine chapters forward and back
+`canvas-root.tsx`, and an E2E spec traverses all eight chapters forward and back
 asserting the canvas count is still one. See [ADR 0002](./docs/adr/0002-one-webgl-context.md).
 
 ### Three experience modes
